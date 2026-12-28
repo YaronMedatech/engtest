@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>תרגול אוצר מילים והוראות מבחן באנגלית — כיתה ו'</title>
+  <title>תרגול הוראות ואוצר מילים מדפי החזרה — כיתה ו'</title>
   <style>
     :root {
       --bg: #f4f6fb;
@@ -44,23 +44,10 @@
       margin-bottom: 16px;
     }
 
-    h1 {
-      margin: 0 0 6px;
-      font-size: 1.5rem;
-    }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    .subtitle { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }
 
-    .subtitle {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     button, select, input[type="text"] {
       font-family: inherit;
@@ -76,27 +63,11 @@
       color: var(--text);
       transition: 0.15s ease;
     }
-
     button:hover { background: #f9fafb; }
-
-    button.primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
     button.primary:hover { background: var(--primary-hover); }
-
-    button.danger {
-      color: var(--bad);
-      border-color: #fecaca;
-      background: #fef2f2;
-    }
-
-    button.active-mode {
-      background: #111827;
-      color: #fff;
-      border-color: #111827;
-    }
+    button.danger { color: var(--bad); border-color: #fecaca; background: #fef2f2; }
+    button.active-mode { background: #111827; color: #fff; border-color: #111827; }
 
     .stats {
       display: grid;
@@ -111,7 +82,6 @@
       border-radius: 12px;
       padding: 12px 14px;
     }
-
     .stat-label { font-size: 0.8rem; color: var(--muted); }
     .stat-value { font-size: 1.25rem; font-weight: 700; margin-top: 2px; }
 
@@ -122,21 +92,8 @@
       padding: 12px 14px;
       margin-bottom: 18px;
     }
-
-    .progress-bar {
-      height: 10px;
-      background: #e5e7eb;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--primary);
-      transition: width 0.25s ease;
-    }
+    .progress-bar { height: 10px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-fill { height: 100%; width: 0%; background: var(--primary); transition: width 0.25s ease; }
 
     .section {
       background: var(--card);
@@ -169,7 +126,7 @@
 
     .words-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 10px;
     }
 
@@ -183,56 +140,24 @@
       gap: 8px;
     }
 
-    .word-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .en-term {
-      direction: ltr;
-      text-align: left;
-      font-weight: 700;
-      font-size: 1rem;
-      color: #0f172a;
-    }
+    .word-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .en-term { direction: ltr; text-align: left; font-weight: 700; font-size: 0.98rem; color: #0f172a; }
 
     .item-row {
       display: grid;
-      grid-template-columns: minmax(220px, 1.2fr) minmax(190px, 1fr) auto;
+      grid-template-columns: minmax(240px, 1.3fr) minmax(190px, 1fr) auto;
       gap: 10px;
       align-items: center;
       padding: 10px 0;
       border-bottom: 1px dashed #e5e7eb;
     }
-
     .item-row:last-child { border-bottom: none; }
 
-    @media (max-width: 720px) {
-      .item-row {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 720px) { .item-row { grid-template-columns: 1fr; } }
 
-    .answer-input {
-      width: 100%;
-      padding: 8px 10px;
-      background: #fff;
-    }
-
-    .row-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .reveal-btn {
-      padding: 6px 10px;
-      font-size: 0.82rem;
-      background: #f8fafc;
-    }
+    .answer-input { width: 100%; padding: 8px 10px; background: #fff; }
+    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .reveal-btn { padding: 6px 10px; font-size: 0.82rem; background: #f8fafc; }
 
     .revealed-pill {
       font-size: 0.75rem;
@@ -253,20 +178,10 @@
       color: #166534;
       font-size: 0.88rem;
     }
+    body.parent-mode .expected-answer { display: block; }
 
-    body.parent-mode .expected-answer {
-      display: block;
-    }
-
-    .grade-btns {
-      display: none;
-      gap: 4px;
-    }
-
-    body.parent-mode .grade-btns {
-      display: flex;
-    }
-
+    .grade-btns { display: none; gap: 4px; }
+    body.parent-mode .grade-btns { display: flex; }
     .grade-btn.ok.active { background: var(--ok); color: #fff; border-color: var(--ok); }
     .grade-btn.bad.active { background: var(--bad); color: #fff; border-color: var(--bad); }
 
@@ -304,20 +219,18 @@
 <body>
   <div class="container">
     <header>
-      <h1>תרגול אוצר מילים והוראות מבחן באנגלית — כיתה ו'</h1>
+      <h1>תרגול הוראות ואוצר מילים מדפי החזרה — כיתה ו'</h1>
       <p class="subtitle">
-        התרגולים נשמרים אוטומטית בדפדפן. בחלק הראשון אפשר לתרגל מילים בודדות ולגלות תרגום במקרה הצורך.
+        התוכן מבוסס אך ורק על ההוראות והמילים שמופיעות בדפי המבחן/חזרה שצורפו.
       </p>
       <div class="toolbar">
         <select id="categoryFilter" aria-label="סינון לפי קטגוריה">
           <option value="all">כל החלקים</option>
           <option value="single_words">חלק 1: מילים בודדות</option>
-          <option value="reading">קריאה והבנת הנקרא</option>
-          <option value="choice">בחירה והקפה</option>
-          <option value="fill">השלמה והתאמה</option>
-          <option value="grammar">דקדוק ומשפטים</option>
-          <option value="writing">כתיבה והבעה</option>
-          <option value="vocab">אוצר מילים והיגיון</option>
+          <option value="reading_writing">קריאה, שאלות וכתיבה</option>
+          <option value="circle_choose">בחירה והקפה</option>
+          <option value="complete_grammar">השלמה ודקדוק</option>
+          <option value="match_order_fix">התאמה, סידור ותיקון</option>
         </select>
         <button id="parentModeBtn" type="button">מצב הורה / בדיקה</button>
         <button id="copyReportBtn" class="primary" type="button">העתק דוח סיכום</button>
@@ -355,111 +268,99 @@
       </div>
     </div>
 
-    <!-- חלק 1: מילים בודדות מתוך אוצר המילים הכללי -->
     <section class="section" data-category="single_words">
       <div class="section-title">
-        <span>חלק 1: מילים בודדות (Single Words)</span>
+        <span>חלק 1: מילים בודדות מתוך ההוראות והדפים</span>
         <span class="badge">תרגום + כפתור גילוי</span>
       </div>
       <div class="words-grid" id="singleWordsContainer"></div>
     </section>
 
-    <!-- חלק 2: הוראות מבחן לפי קטגוריות -->
     <div id="instructionsContainer"></div>
-
     <textarea id="reportBox" class="report-box" readonly></textarea>
   </div>
 
   <div id="toast" class="toast"></div>
 
   <script>
-    const STORAGE_KEY = "grade6_eng_practice_v2";
+    const STORAGE_KEY = "grade6_eng_sheets_only_v1";
 
+    // מילים בודדות שנלקחו אך ורק מההוראות / כותרות / Word Bank בדפים שצורפו
     const SINGLE_WORDS = [
-      { id: "w1", en: "passage", he: "קטע קריאה" },
-      { id: "w2", en: "article", he: "מאמר / כתבה" },
-      { id: "w3", en: "notice", he: "מודעה / הודעה" },
-      { id: "w4", en: "chart", he: "תרשים" },
-      { id: "w5", en: "diagram", he: "דיאגרמה" },
-      { id: "w6", en: "clue", he: "רמז" },
-      { id: "w7", en: "antonym", he: "מילה הפוכה / הפך" },
-      { id: "w8", en: "synonym", he: "מילה נרדפת" },
-      { id: "w9", en: "riddle", he: "חידה" },
-      { id: "w10", en: "schedule", he: "לוח זמנים" },
-      { id: "w11", en: "coach", he: "מאמן" },
-      { id: "w12", en: "stadium", he: "אצטדיון" },
-      { id: "w13", en: "thermometer", he: "מדחום" },
-      { id: "w14", en: "healthy", he: "בריא" },
-      { id: "w15", en: "whistle", he: "משרוקית" },
-      { id: "w16", en: "depart", he: "לצאת לדרך / לעזוב" },
-      { id: "w17", en: "punctuation", he: "סימני פיסוק" },
-      { id: "w18", en: "spelling", he: "איות" },
-      { id: "w19", en: "paragraph", he: "פסקה" },
-      { id: "w20", en: "plural", he: "רבים" }
+      { id: "w1", en: "revision", he: "חזרה" },
+      { id: "w2", en: "practice", he: "תרגול" },
+      { id: "w3", en: "exercise", he: "תרגיל" },
+      { id: "w4", en: "circle", he: "להקיף בעיגול" },
+      { id: "w5", en: "correct", he: "נכון" },
+      { id: "w6", en: "answer", he: "תשובה / לענות" },
+      { id: "w7", en: "reading", he: "קריאה" },
+      { id: "w8", en: "comprehension", he: "הבנה" },
+      { id: "w9", en: "text", he: "טקסט" },
+      { id: "w10", en: "question", he: "שאלה" },
+      { id: "w11", en: "full", he: "מלא" },
+      { id: "w12", en: "sentence", he: "משפט" },
+      { id: "w13", en: "writing", he: "כתיבה" },
+      { id: "w14", en: "underlined", he: "עם קו תחתי / מודגשות בקו" },
+      { id: "w15", en: "words", he: "מילים" },
+      { id: "w16", en: "grammar", he: "דקדוק" },
+      { id: "w17", en: "mistake", he: "טעות" },
+      { id: "w18", en: "correctly", he: "בצורה נכונה" },
+      { id: "w19", en: "complete", he: "להשלים" },
+      { id: "w20", en: "missing", he: "חסר / חסרים" },
+      { id: "w21", en: "order", he: "סדר" },
+      { id: "w22", en: "capital letter", he: "אות גדולה" },
+      { id: "w23", en: "punctuation", he: "סימן פיסוק" },
+      { id: "w24", en: "verb", he: "פועל" },
+      { id: "w25", en: "parentheses", he: "סוגריים" },
+      { id: "w26", en: "vocabulary", he: "אוצר מילים" },
+      { id: "w27", en: "match", he: "להתאים" },
+      { id: "w28", en: "picture", he: "תמונה" },
+      { id: "w29", en: "word bank", he: "בנק מילים" },
+      { id: "w30", en: "base verb", he: "פועל בצורת היסוד" },
+      { id: "w31", en: "positive", he: "חיובי" },
+      { id: "w32", en: "negative", he: "שלילי" }
     ];
 
+    // הוראות מבחן שנלקחו אך ורק מהדפים שצורפו
     const SECTIONS = [
       {
-        category: "reading",
-        title: "קריאה והבנת הנקרא (Reading Comprehension)",
+        category: "circle_choose",
+        title: "בחירה והקפה (Circle & Choose)",
         items: [
-          { id: "r1", en: "Read the text / passage / article / email / notice", he: "לקרוא את הטקסט / הקטע / המאמר / המייל / המודעה" },
-          { id: "r2", en: "Scan the text for...", he: "לסרוק את הטקסט כדי לאתר מידע מסוים" },
-          { id: "r3", en: "According to the text / ad / chart", he: "על פי הטקסט / המודעה / התרשים" },
-          { id: "r4", en: "Choose the best title", he: "לבחור את הכותרת המתאימה ביותר" },
-          { id: "r5", en: "What is the main idea?", he: "מהו הרעיון המרכזי?" },
-          { id: "r6", en: "Complete the chart / table", he: "להשלים את התרשים או הטבלה" }
+          { id: "c1", en: "Circle the correct answer.", he: "הקיפו את התשובה הנכונה." },
+          { id: "c2", en: "Circle the correct word to complete the sentence.", he: "הקיפו את המילה הנכונה להשלמת המשפט." },
+          { id: "c3", en: "Read the sentence and circle the correct picture.", he: "קראו את המשפט והקיפו את התמונה הנכונה." }
         ]
       },
       {
-        category: "choice",
-        title: "בחירה והקפה (Multiple Choice & Marking)",
+        category: "reading_writing",
+        title: "קריאה, שאלות וכתיבה (Reading, Questions & Writing)",
         items: [
-          { id: "c1", en: "Choose the correct answer", he: "לבחור את התשובה הנכונה" },
-          { id: "c2", en: "Tick / Mark the right option", he: "לסמן את האפשרות הנכונה" },
-          { id: "c3", en: "Underline the key words", he: "למתוח קו מתחת למילות המפתח" },
-          { id: "c4", en: "Cross out the wrong word", he: "למחוק בקו את המילה השגויה" }
+          { id: "rw1", en: "Read the text and answer the questions in full sentences.", he: "קראו את הטקסט וענו על השאלות במשפטים מלאים." },
+          { id: "rw2", en: "Write a WH question about the underlined words.", he: "כתבו שאלת WH על המילים שמתחתן קו / מודגשות." },
+          { id: "rw3", en: "Writing Full Answers", he: "כתיבת תשובות מלאות" }
         ]
       },
       {
-        category: "fill",
-        title: "השלמה והתאמה (Fill-in & Matching)",
+        category: "complete_grammar",
+        title: "השלמה ודקדוק (Complete & Grammar)",
         items: [
-          { id: "f1", en: "Fill in the missing words / letters", he: "להשלים את המילים או האותיות החסרות" },
-          { id: "f2", en: "Connect A to B / Draw a line", he: "לחבר בין עמודה א' לב' / למתוח קו" },
-          { id: "f3", en: "Write the correct letter next to each number", he: "לכתוב את האות המתאימה ליד כל מספר" },
-          { id: "f4", en: "Use the clues below", he: "להיעזר ברמזים שלמטה" }
+          { id: "cg1", en: "Complete the missing sentences. Use the Present Simple.", he: "השלימו את המשפטים החסרים. השתמשו ב-Present Simple." },
+          { id: "cg2", en: "Complete the sentences with the correct form of the verbs in parentheses.", he: "השלימו את המשפטים עם הצורה הנכונה של הפעלים בסוגריים." },
+          { id: "cg3", en: "Complete the sentences with am, is, are, have or has.", he: "השלימו את המשפטים עם am, is, are, have או has." },
+          { id: "cg4", en: "After do / does / don't / doesn't -> use the base verb.", he: "אחרי do / does / don't / doesn't -> השתמשו בפועל בצורת היסוד." },
+          { id: "cg5", en: "With am / is / are -> do not use do / does.", he: "עם am / is / are -> אל תשתמשו ב-do / does." },
+          { id: "cg6", en: "In the ?? sentence, ask about the missing information.", he: "במשפט עם ?? שאלו על המידע החסר." }
         ]
       },
       {
-        category: "grammar",
-        title: "דקדוק ומשפטים (Grammar & Sentences)",
+        category: "match_order_fix",
+        title: "התאמה, סידור ותיקון (Match, Order & Fix)",
         items: [
-          { id: "g1", en: "Use the correct form of the verb", he: "להשתמש בצורה הנכונה של הפועל" },
-          { id: "g2", en: "Change into the negative / question", he: "להפוך לשלילה או לשאלה" },
-          { id: "g3", en: "Put the words in the right order", he: "לסדר את המילים בסדר הנכון" },
-          { id: "g4", en: "Correct the mistake", he: "לתקן את הטעות" },
-          { id: "g5", en: "Add punctuation / capital letters", he: "להוסיף סימני פיסוק ואותיות רישיות" }
-        ]
-      },
-      {
-        category: "writing",
-        title: "כתיבה והבעה (Writing)",
-        items: [
-          { id: "wr1", en: "Write a short paragraph", he: "לכתוב פסקה קצרה" },
-          { id: "wr2", en: "Answer in full / complete sentences", he: "לענות במשפטים מלאים" },
-          { id: "wr3", en: "Give two reasons / examples", he: "לתת שתי סיבות או דוגמאות" },
-          { id: "wr4", en: "Don't forget to check your spelling", he: "אל תשכחו לבדוק איות" }
-        ]
-      },
-      {
-        category: "vocab",
-        title: "אוצר מילים והיגיון (Vocabulary & Logic)",
-        items: [
-          { id: "v1", en: "Find the opposite / antonym", he: "למצוא את ההפך" },
-          { id: "v2", en: "Find a similar word / synonym", he: "למצוא מילה נרדפת" },
-          { id: "v3", en: "Group the words into categories", he: "למיין את המילים לקטגוריות" },
-          { id: "v4", en: "Solve the riddle", he: "לפתור את החידה" }
+          { id: "m1", en: "Match the words in the box to the pictures.", he: "התאימו את המילים שבתיבה לתמונות." },
+          { id: "m2", en: "Find the mistake and write the sentence correctly.", he: "מצאו את הטעות וכתבו את המשפט נכון." },
+          { id: "m3", en: "Put the words in the correct order. Add a capital letter and the correct punctuation (. / ?).", he: "סדרו את המילים בסדר הנכון. הוסיפו אות גדולה וסימן פיסוק מתאים (. / ?)." },
+          { id: "m4", en: "Start with a capital letter. End with punctuation.", he: "התחילו באות גדולה. סיימו בסימן פיסוק." }
         ]
       }
     ];
@@ -467,20 +368,14 @@
     const state = loadState();
 
     function defaultState() {
-      return {
-        answers: {},
-        revealed: {},
-        openHints: {},
-        grades: {} // "ok" | "bad"
-      };
+      return { answers: {}, revealed: {}, openHints: {}, grades: {} };
     }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultState();
-        const parsed = JSON.parse(raw);
-        return { ...defaultState(), ...parsed };
+        return { ...defaultState(), ...JSON.parse(raw) };
       } catch {
         return defaultState();
       }
@@ -497,6 +392,19 @@
       el.classList.add("show");
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function makeGradeBtn(id, type, label) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `grade-btn ${type} ${state.grades[id] === type ? "active" : ""}`;
+      btn.textContent = label;
+      btn.addEventListener("click", () => {
+        state.grades[id] = state.grades[id] === type ? null : type;
+        saveState();
+        renderAll();
+      });
+      return btn;
     }
 
     function renderSingleWords() {
@@ -517,10 +425,10 @@
         const actions = document.createElement("div");
         actions.className = "row-actions";
 
+        const isOpen = !!state.openHints[word.id];
         const revealBtn = document.createElement("button");
         revealBtn.type = "button";
         revealBtn.className = "reveal-btn";
-        const isOpen = !!state.openHints[word.id];
         revealBtn.textContent = isOpen ? "הסתר" : "גלה תרגום";
         revealBtn.addEventListener("click", () => {
           state.openHints[word.id] = !state.openHints[word.id];
@@ -563,19 +471,6 @@
       });
     }
 
-    function makeGradeBtn(id, type, label) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `grade-btn ${type} ${state.grades[id] === type ? "active" : ""}`;
-      btn.textContent = label;
-      btn.addEventListener("click", () => {
-        state.grades[id] = state.grades[id] === type ? null : type;
-        saveState();
-        renderAll();
-      });
-      return btn;
-    }
-
     function renderSections() {
       const container = document.getElementById("instructionsContainer");
       container.innerHTML = "";
@@ -614,15 +509,11 @@
             saveState();
           });
 
-          const actions = document.createElement("div");
-          actions.className = "row-actions";
-
           const gradeBtns = document.createElement("div");
           gradeBtns.className = "grade-btns";
           gradeBtns.append(makeGradeBtn(item.id, "ok", "✓"), makeGradeBtn(item.id, "bad", "✗"));
 
-          actions.appendChild(gradeBtns);
-          row.append(enWrap, input, actions);
+          row.append(enWrap, input, gradeBtns);
           sectionEl.appendChild(row);
         });
 
@@ -655,19 +546,19 @@
     }
 
     function buildReport() {
-      const lines = [];
-      lines.push("דוח תרגול אנגלית — כיתה ו'");
-      lines.push(`תאריך: ${new Date().toLocaleString("he-IL")}`);
-      lines.push("");
-      lines.push("--- חלק 1: מילים בודדות ---");
+      const lines = [
+        "דוח תרגול הוראות ואוצר מילים (מדפי החזרה) — כיתה ו'",
+        `תאריך: ${new Date().toLocaleString("he-IL")}`,
+        "",
+        "--- חלק 1: מילים בודדות ---"
+      ];
       SINGLE_WORDS.forEach((w) => {
         const ans = (state.answers[w.id] || "").trim() || "(ריק)";
         const rev = state.revealed[w.id] ? " [נחשף]" : "";
         const gr = state.grades[w.id] === "ok" ? " ✓" : state.grades[w.id] === "bad" ? " ✗" : "";
         lines.push(`${w.en} -> ${ans}${rev}${gr}`);
       });
-      lines.push("");
-      lines.push("--- הוראות מבחן ---");
+      lines.push("", "--- הוראות מהדפים ---");
       SECTIONS.forEach((s) => {
         lines.push(`[${s.title}]`);
         s.items.forEach((i) => {
@@ -694,7 +585,6 @@
     }
 
     document.getElementById("categoryFilter").addEventListener("change", applyFilter);
-
     document.getElementById("parentModeBtn").addEventListener("click", (e) => {
       document.body.classList.toggle("parent-mode");
       e.target.classList.toggle("active-mode", document.body.classList.contains("parent-mode"));
@@ -719,7 +609,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "english-practice-report.txt";
+      a.download = "english-sheets-practice-report.txt";
       a.click();
       URL.revokeObjectURL(url);
       showToast("הדוח הורד");

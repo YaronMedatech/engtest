@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>תרגול הוראות מבחן באנגלית - כיתה ו'</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Heebo & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        hebrew: ['Heebo', 'sans-serif'],
+                        english: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: #f8fafc;
+        }
+        .font-en {
+            font-family: 'Inter', sans-serif;
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+        /* Smooth transitions */
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar for filter tabs */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen pb-16">
+
+    <!-- Header Section -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-indigo-100 text-indigo-700 p-2 rounded-xl text-xl">📚</span>
+                        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                            תרגול הוראות מבחן באנגלית
+                        </h1>
+                    </div>
+                    <p class="text-sm text-slate-500 mt-1">
+                        כיתה ו' • כל מה שנרשם נשמר אוטומטית בדפדפן
+                        <span id="saveStatus" class="inline-flex items-center gap-1 mr-2 text-emerald-600 font-medium opacity-0 transition-opacity duration-300">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            נשמר
+                        </span>
+                    </p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <!-- Parent Mode Toggle -->
+                    <button id="parentModeBtn" onclick="toggleParentMode()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm transition-all border shadow-sm bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100">
+                        <span id="parentModeIcon">🔒</span>
+                        <span id="parentModeText">מצב הורה / בדיקה</span>
+                    </button>
+
+                    <!-- Show/Hide Answers (Visible in Parent Mode) -->
+                    <button id="revealAllBtn" onclick="toggleRevealAll()" class="hidden items-center gap-1.5 px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-all bg-amber-50 border border-amber-200 text-amber-800 hover:bg-amber-100 shadow-sm">
+                        <span id="revealAllIcon">👁️</span>
+                        <span id="revealAllText">חשוף הכל</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Bars -->
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                <!-- Translation Progress -->
+                <div>
+                    <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+                        <span>הוראות שתורגמו</span>
+                        <span id="translatedStats">0 / 0 (0%)</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                        <div id="translatedBar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+                <!-- Correctness Progress -->
+                <div>
+                    <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+                        <span>סימון הורה (נכון / דורש חזרה)</span>
+                        <span id="checkedStats" class="flex gap-2">
+                            <span class="text-emerald-600">✓ 0</span>
+                            <span class="text-rose-600">✗ 0</span>
+                        </span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden flex">
+                        <div id="correctBar" class="bg-emerald-500 h-2.5 transition-all duration-300" style="width: 0%"></div>
+                        <div id="wrongBar" class="bg-rose-500 h-2.5 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 mt-6">
+        
+        <!-- Category Filters & Export Tools -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+            <!-- Filters -->
+            <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <!-- Buttons injected by JS -->
+            </div>
+
+            <!-- Export / Reset Buttons -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="copySummary()" class="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 shadow-sm transition-colors">
+                    <span>📋</span> העתק דוח
+                </button>
+                <button onclick="downloadSummary()" class="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 shadow-sm transition-colors">
+                    <span>⬇️</span> הורד דוח
+                </button>
+                <button onclick="openResetModal()" class="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg hover:bg-rose-100 shadow-sm transition-colors">
+                    <span>🗑️</span> איפוס
+                </button>
+            </div>
+        </div>
+
+        <!-- Parent Mode Notice Banner -->
+        <div id="parentBanner" class="hidden mb-6 bg-indigo-50 border border-indigo-200 rounded-2xl p-4 flex items-center justify-between gap-4 fade-in">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl">👩‍🏫</span>
+                <div>
+                    <h2 class="font-bold text-indigo-900 text-sm sm:text-base">מצב הורה / בדיקה פעיל</h2>
+                    <p class="text-xs sm:text-sm text-indigo-700">כעת ניתן לחשוף את התרגום הנכון ליד כל שורה ולסמן ✓ (נכון) או ✗ (דורש חזרה).</p>
+                </div>
+            </div>
+            <div class="text-center bg-white px-4 py-2 rounded-xl border border-indigo-100 shadow-sm shrink-0">
+                <div class="text-xs text-slate-500 font-medium">ציון נוכחי</div>
+                <div id="parentScoreBadge" class="text-xl font-extrabold text-indigo-700">-</div>
+            </div>
+        </div>
+
+        <!-- Categories & Questions Container -->
+        <div id="questionsContainer" class="space-y-6">
+            <!-- Content injected by JS -->
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 z-50">
+        <span id="toastIcon">✅</span>
+        <span id="toastMessage">בוצע בהצלחה</span>
+    </div>
+
+    <!-- Custom Reset Confirmation Modal (No alert/confirm!) -->
+    <div id="resetModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl fade-in">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto mb-4">
+                ⚠️
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 text-center">מחיקת כל התשובות?</h3>
+            <p class="text-sm text-slate-500 text-center mt-2">
+                פעולה זו תמחק את כל התרגומים שכתבת ואת כל סימוני ההורה. לא ניתן לבטל פעולה זו.
+            </p>
+            <div class="flex gap-3 mt-6">
+                <button onclick="closeResetModal()" class="flex-1 px-4 py-2.5 rounded-xl font-semibold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
+                    ביטול
+                </button>
+                <button onclick="confirmReset()" class="flex-1 px-4 py-2.5 rounded-xl font-semibold text-sm bg-rose-600 text-white hover:bg-rose-700 transition-colors shadow-sm">
+                    כן, מחק הכל
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data: All 6 categories and instructions from the conversation
+        const CATEGORIES = [
+            {
+                id: 'reading',
+                title: 'קריאה והבנת הנקרא',
+                enTitle: 'Reading Comprehension',
+                icon: '📖',
+                color: 'blue',
+                items: [
+                    { id: 'r1', en: 'Read the text / passage / article / email / notice', he: 'לקרוא את הטקסט / הקטע / המאמר / המייל / המודעה' },
+                    { id: 'r2', en: 'Scan the text for...', he: 'לסרוק את הטקסט כדי לאתר מידע מסוים' },
+                    { id: 'r3', en: 'According to the text / ad / chart', he: 'על פי הטקסט / המודעה / התרשים' },
+                    { id: 'r4', en: 'Choose the best title', he: 'לבחור את הכותרת המתאימה ביותר' },
+                    { id: 'r5', en: 'What is the main idea?', he: 'מהו הרעיון המרכזי?' },
+                    { id: 'r6', en: 'Who is talking / writing?', he: 'מי מדבר או כותב?' },
+                    { id: 'r7', en: 'Find a word in the text that means...', he: 'למצוא בטקסט מילה שפירושה...' },
+                    { id: 'r8', en: 'Complete the chart / table', he: 'להשלים את התרשים או הטבלה' },
+                    { id: 'r9', en: 'Tick / Check the correct box', he: 'לסמן וי בתיבה הנכונה' }
+                ]
+            },
+            {
+                id: 'multiple_choice',
+                title: 'בחירה והקפה',
+                enTitle: 'Multiple Choice & Marking',
+                icon: '🎯',
+                color: 'purple',
+                items: [
+                    { id: 'm1', en: 'Choose the correct answer', he: 'לבחור את התשובה הנכונה' },
+                    { id: 'm2', en: 'Tick / Mark the right option', he: 'לסמן את האפשרות הנכונה' },
+                    { id: 'm3', en: 'Underline the key words', he: 'למתוח קו מתחת למילות המפתח' },
+                    { id: 'm4', en: 'Cross out the wrong word', he: 'למחוק בקו את המילה השגויה' },
+                    { id: 'm5', en: 'Highlight the answer', he: 'להדגיש את התשובה' },
+                    { id: 'm6', en: 'Circle the correct answer', he: 'להקיף בעיגול את התשובה הנכונה' }
+                ]
+            },
+            {
+                id: 'fill_match',
+                title: 'השלמה והתאמה',
+                enTitle: 'Fill-in & Matching',
+                icon: '🧩',
+                color: 'emerald',
+                items: [
+                    { id: 'f1', en: 'Fill in the blanks', he: 'מלאו את החסר' },
+                    { id: 'f2', en: 'Fill in the missing words / letters', he: 'להשלים את המילים או האותיות החסרות' },
+                    { id: 'f3', en: 'Complete the table / diagram / dialogue', he: 'להשלים את הטבלה / הדיאגרמה / הדו-שיח' },
+                    { id: 'f4', en: 'Match', he: 'התאימו' },
+                    { id: 'f5', en: 'Connect A to B / Draw a line', he: "לחבר בין עמודה א' לב' / למתוח קו" },
+                    { id: 'f6', en: 'Write the correct letter next to each number', he: 'לכתוב את האות המתאימה ליד כל מספר' },
+                    { id: 'f7', en: 'Use the clues below', he: 'להיעזר ברמזים שלמטה' },
+                    { id: 'f8', en: 'Word bank', he: 'בנק מילים (מחסן מילים)' }
+                ]
+            },
+            {
+                id: 'grammar',
+                title: 'דקדוק ומשפטים',
+                enTitle: 'Grammar & Sentences',
+                icon: '⚙️',
+                color: 'amber',
+                items: [
+                    { id: 'g1', en: 'Use the correct form of the verb', he: 'להשתמש בצורה הנכונה של הפועל' },
+                    { id: 'g2', en: 'Change into the negative / question', he: 'להפוך לשלילה או לשאלה' },
+                    { id: 'g3', en: 'Make it plural / singular', he: 'לשנות לרבים או ליחיד' },
+                    { id: 'g4', en: 'Put the words in the right order / Unscramble', he: 'לסדר את המילים בסדר הנכון' },
+                    { id: 'g5', en: 'Correct the mistake', he: 'לתקן את הטעות' },
+                    { id: 'g6', en: 'Add punctuation / capital letters', he: 'להוסיף סימני פיסוק ואותיות רישיות' },
+                    { id: 'g7', en: 'Join the sentences', he: 'לחבר את המשפטים' }
+                ]
+            },
+            {
+                id: 'writing',
+                title: 'כתיבה והבעה',
+                enTitle: 'Writing',
+                icon: '✍️',
+                color: 'rose',
+                items: [
+                    { id: 'w1', en: 'Write a short paragraph', he: 'לכתוב פסקה קצרה' },
+                    { id: 'w2', en: 'Answer in full / complete sentences', he: 'לענות במשפטים מלאים' },
+                    { id: 'w3', en: 'Give two reasons / examples', he: 'לתת שתי סיבות או דוגמאות' },
+                    { id: 'w4', en: 'Describe the picture', he: 'לתאר את התמונה' },
+                    { id: 'w5', en: 'Write a reply / postcard / invitation', he: 'לכתוב תשובה / גלויה / הזמנה' },
+                    { id: 'w6', en: 'Use at least 40 words', he: 'להשתמש בלפחות 40 מילים' },
+                    { id: 'w7', en: "Don't forget to check your spelling", he: 'אל תשכחו לבדוק איות' }
+                ]
+            },
+            {
+                id: 'vocab',
+                title: 'אוצר מילים והיגיון',
+                enTitle: 'Vocabulary & Logic',
+                icon: '🧠',
+                color: 'cyan',
+                items: [
+                    { id: 'v1', en: 'Find the opposite / antonym', he: 'למצוא את ההפך' },
+                    { id: 'v2', en: 'Find a similar word / synonym', he: 'למצוא מילה נרדפת' },
+                    { id: 'v3', en: 'Group the words into categories', he: 'למיין את המילים לקטגוריות' },
+                    { id: 'v4', en: 'Solve the riddle', he: 'לפתור את החידה' },
+                    { id: 'v5', en: 'Guess the meaning', he: 'לנחש את המשמעות' },
+                    { id: 'v6', en: "The word that doesn't belong / Odd one out", he: 'המילה יוצאת הדופן' },
+                    { id: 'v7', en: 'True / False', he: 'נכון / לא נכון' }
+                ]
+            }
+        ];
+
+        const STORAGE_KEY = 'grade6_english_instructions_state_v1';
+
+        // App State
+        let state = {
+            answers: {},      // { itemId: "user translation" }
+            checks: {},       // { itemId: "correct" | "wrong" | null }
+            revealed: {}      // { itemId: boolean }
+        };
+        let activeCategory = 'all';
+        let parentMode = false;
+        let revealAll = false;
+        let saveTimeout = null;
+
+        // Color utility mapping for Tailwind safety
+        const colorStyles = {
+            blue:    { bg: 'bg-blue-50',    text: 'text-blue-700',    border: 'border-blue-200' },
+            purple:  { bg: 'bg-purple-50',  text: 'text-purple-700',  border: 'border-purple-200' },
+            emerald: { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200' },
+            amber:   { bg: 'bg-amber-50',   text: 'text-amber-700',   border: 'border-amber-200' },
+            rose:    { bg: 'bg-rose-50',    text: 'text-rose-700',    border: 'border-rose-200' },
+            cyan:    { bg: 'bg-cyan-50',    text: 'text-cyan-700',    border: 'border-cyan-200' }
+        };
+
+        // Load from localStorage
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state.answers = parsed.answers || {};
+                    state.checks = parsed.checks || {};
+                }
+            } catch (e) {
+                console.error('Failed to load state:', e);
+            }
+        }
+
+        // Save to localStorage with visual indicator
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    answers: state.answers,
+                    checks: state.checks
+                }));
+                const statusEl = document.getElementById('saveStatus');
+                statusEl.classList.remove('opacity-0');
+                clearTimeout(saveTimeout);
+                saveTimeout = setTimeout(() => {
+                    statusEl.classList.add('opacity-0');
+                }, 1800);
+            } catch (e) {
+                console.error('Failed to save state:', e);
+                showToast('שגיאה בשמירה בדפדפן', '⚠️');
+            }
+        }
+
+        // Toggle Parent / Check Mode
+        function toggleParentMode() {
+            parentMode = !parentMode;
+            const btn = document.getElementById('parentModeBtn');
+            const icon = document.getElementById('parentModeIcon');
+            const text = document.getElementById('parentModeText');
+            const banner = document.getElementById('parentBanner');
+            const revealBtn = document.getElementById('revealAllBtn');
+
+            if (parentMode) {
+                btn.className = 'flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm transition-all border shadow-sm bg-indigo-600 border-indigo-700 text-white hover:bg-indigo-700';
+                icon.textContent = '🔓';
+                text.textContent = 'סיום מצב בדיקה';
+                banner.classList.remove('hidden');
+                revealBtn.classList.remove('hidden');
+                revealBtn.classList.add('flex');
+            } else {
+                btn.className = 'flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm transition-all border shadow-sm bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100';
+                icon.textContent = '🔒';
+                text.textContent = 'מצב הורה / בדיקה';
+                banner.classList.add('hidden');
+                revealBtn.classList.add('hidden');
+                revealBtn.classList.remove('flex');
+                revealAll = false;
+                state.revealed = {};
+            }
+            renderQuestions();
+        }
+
+        // Toggle Reveal All Answers (Parent Mode)
+        function toggleRevealAll() {
+            revealAll = !revealAll;
+            const text = document.getElementById('revealAllText');
+            const icon = document.getElementById('revealAllIcon');
+            text.textContent = revealAll ? 'הסתר הכל' : 'חשוף הכל';
+            icon.textContent = revealAll ? '🙈' : '👁️';
+
+            CATEGORIES.forEach(cat => {
+                cat.items.forEach(item => {
+                    state.revealed[item.id] = revealAll;
+                });
+            });
+            renderQuestions();
+        }
+
+        // Toggle single answer reveal
+        function toggleRevealItem(itemId) {
+            state.revealed[itemId] = !state.revealed[itemId];
+            renderQuestions();
+        }
+
+        // Handle user typing
+        function handleInput(itemId, value) {
+            state.answers[itemId] = value;
+            saveState();
+            updateStats();
+        }
+
+        // Mark item as correct or wrong
+        function setCheck(itemId, status) {
+            if (state.checks[itemId] === status) {
+                delete state.checks[itemId]; // toggle off if clicked again
+            } else {
+                state.checks[itemId] = status;
+            }
+            saveState();
+            updateStats();
+            renderQuestions();
+        }
+
+        // Change category filter
+        function setCategory(catId) {
+            activeCategory = catId;
+            renderFilters();
+            renderQuestions();
+        }
+
+        // Update progress bars and parent score
+        function updateStats() {
+            let total = 0;
+            let translated = 0;
+            let correct = 0;
+            let wrong = 0;
+
+            CATEGORIES.forEach(cat => {
+                cat.items.forEach(item => {
+                    total++;
+                    if (state.answers[item.id] && state.answers[item.id].trim().length > 0) {
+                        translated++;
+                    }
+                    if (state.checks[item.id] === 'correct') correct++;
+                    if (state.checks[item.id] === 'wrong') wrong++;
+                });
+            });
+
+            const transPct = total ? Math.round((translated / total) * 100) : 0;
+            const correctPct = total ? (correct / total) * 100 : 0;
+            const wrongPct = total ? (wrong / total) * 100 : 0;
+
+            document.getElementById('translatedStats').textContent = `${translated} / ${total} (${transPct}%)`;
+            document.getElementById('translatedBar').style.width = `${transPct}%`;
+
+            document.getElementById('checkedStats').innerHTML = `
+                <span class="text-emerald-600">✓ ${correct}</span>
+                <span class="text-rose-600">✗ ${wrong}</span>
+            `;
+            document.getElementById('correctBar').style.width = `${correctPct}%`;
+            document.getElementById('wrongBar').style.width = `${wrongPct}%`;
+
+            const checkedTotal = correct + wrong;
+            const scoreBadge = document.getElementById('parentScoreBadge');
+            if (checkedTotal > 0) {
+                const score = Math.round((correct / checkedTotal) * 100);
+                scoreBadge.textContent = `${score}%`;
+            } else {
+                scoreBadge.textContent = '-';
+            }
+        }
+
+        // Render Category Filter Tabs
+        function renderFilters() {
+            const container = document.getElementById('categoryFilters');
+            let html = `
+                <button onclick="setCategory('all')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border ${activeCategory === 'all' ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+                    הצג הכל
+                </button>
+            `;
+            CATEGORIES.forEach(cat => {
+                const isActive = activeCategory === cat.id;
+                html += `
+                    <button onclick="setCategory('${cat.id}')" class="shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border ${isActive ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+                        <span>${cat.icon}</span>
+                        <span>${cat.title}</span>
+                    </button>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        // Render Categories and Question Rows
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            const filteredCats = activeCategory === 'all' ? CATEGORIES : CATEGORIES.filter(c => c.id === activeCategory);
+
+            container.innerHTML = filteredCats.map(cat => {
+                const style = colorStyles[cat.color] || colorStyles.blue;
+                return `
+                    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden fade-in">
+                        <!-- Category Header -->
+                        <div class="${style.bg} border-b ${style.border} px-5 py-3.5 flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-xl">${cat.icon}</span>
+                                <div>
+                                    <h2 class="font-bold ${style.text} text-base sm:text-lg leading-tight">${cat.title}</h2>
+                                    <div class="font-en text-xs text-slate-500 font-medium">${cat.enTitle}</div>
+                                </div>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/80 ${style.text} border ${style.border}">
+                                ${cat.items.length} הוראות
+                            </span>
+                        </div>
+
+                        <!-- Items List -->
+                        <div class="divide-y divide-slate-100">
+                            ${cat.items.map(item => {
+                                const userVal = (state.answers[item.id] || '').replace(/"/g, '&quot;');
+                                const check = state.checks[item.id];
+                                const isRevealed = state.revealed[item.id];
+
+                                let rowBg = 'hover:bg-slate-50/70';
+                                if (check === 'correct') rowBg = 'bg-emerald-50/40';
+                                if (check === 'wrong') rowBg = 'bg-rose-50/40';
+
+                                return `
+                                    <div class="p-4 sm:px-5 transition-colors ${rowBg}">
+                                        <div class="flex flex-col md:flex-row md:items-center gap-3 md:gap-4">
+                                            <!-- English Instruction -->
+                                            <div class="md:w-5/12">
+                                                <div class="font-en text-sm sm:text-base font-semibold text-slate-800 bg-slate-100/80 px-3 py-2 rounded-lg border border-slate-200/70 inline-block w-full text-left">
+                                                    ${item.en}
+                                                </div>
+                                            </div>
+
+                                            <!-- Hebrew Input -->
+                                            <div class="flex-1 flex items-center gap-2">
+                                                <input 
+                                                    type="text" 
+                                                    value="${userVal}"
+                                                    oninput="handleInput('${item.id}', this.value)"
+                                                    placeholder="כתבי כאן את התרגום בעברית..."
+                                                    class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow bg-white"
+                                                />
+
+                                                <!-- Parent Controls -->
+                                                ${parentMode ? `
+                                                    <div class="flex items-center gap-1 shrink-0">
+                                                        <button onclick="setCheck('${item.id}', 'correct')" title="סמן כנכון" class="w-9 h-9 rounded-lg font-bold text-sm flex items-center justify-center border transition-all ${check === 'correct' ? 'bg-emerald-500 text-white border-emerald-600 shadow-sm' : 'bg-white text-emerald-600 border-slate-200 hover:bg-emerald-50'}">
+                                                            ✓
+                                                        </button>
+                                                        <button onclick="setCheck('${item.id}', 'wrong')" title="דורש חזרה" class="w-9 h-9 rounded-lg font-bold text-sm flex items-center justify-center border transition-all ${check === 'wrong' ? 'bg-rose-500 text-white border-rose-600 shadow-sm' : 'bg-white text-rose-600 border-slate-200 hover:bg-rose-50'}">
+                                                            ✗
+                                                        </button>
+                                                        <button onclick="toggleRevealItem('${item.id}')" title="הצג/הסתר תרגום נכון" class="w-9 h-9 rounded-lg text-sm flex items-center justify-center border transition-all ${isRevealed ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'}">
+                                                            ${isRevealed ? '🙈' : '👁️'}
+                                                        </button>
+                                                    </div>
+                                                ` : (check ? `
+                                                    <span class="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${check === 'correct' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}" title="${check === 'correct' ? 'סומן כנכון' : 'דורש חזרה'}">
+                                                        ${check === 'correct' ? '✓' : '✗'}
+                                                    </span>
+                                                ` : '')}
+                                            </div>
+                                        </div>
+
+                                        <!-- Revealed Answer (Parent Mode) -->
+                                        ${(parentMode && isRevealed) ? `
+                                            <div class="mt-2.5 mr-1 px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900 flex items-center gap-2 fade-in">
+                                                <span class="font-bold">💡 תרגום מוצע:</span>
+                                                <span>${item.he}</span>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </section>
+                `;
+            }).join('');
+        }
+
+        // Generate text report for copy / download
+        function generateReportText() {
+            const dateStr = new Date().toLocaleDateString('he-IL');
+            let lines = [];
+            lines.push(`דוח תרגול הוראות מבחן באנגלית - כיתה ו' (${dateStr})`);
+            lines.push('==================================================\n');
+
+            let total = 0, correct = 0, wrong = 0, translated = 0;
+
+            CATEGORIES.forEach(cat => {
+                lines.push(`[ ${cat.title} - ${cat.enTitle} ]`);
+                cat.items.forEach(item => {
+                    total++;
+                    const ans = (state.answers[item.id] || '').trim();
+                    const chk = state.checks[item.id];
+                    if (ans) translated++;
+                    let mark = '—';
+                    if (chk === 'correct') { mark = '✓ נכון'; correct++; }
+                    if (chk === 'wrong') { mark = '✗ דורש חזרה'; wrong++; }
+
+                    lines.push(`• ${item.en}`);
+                    lines.push(`  תרגום שנכתב: ${ans || '(ריק)'}  |  סטטוס: ${mark}`);
+                    if (chk === 'wrong') {
+                        lines.push(`  תרגום נכון: ${item.he}`);
+                    }
+                });
+                lines.push('');
+            });
+
+            lines.unshift(`סיכום: תורגמו ${translated}/${total} | נכונים: ${correct} | דורשים חזרה: ${wrong}\n`);
+            return lines.join('\n');
+        }
+
+        // Copy summary using execCommand fallback (iframe safe)
+        function copySummary() {
+            const text = generateReportText();
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('הדוח הועתק ללוח!', '📋');
+            } catch (e) {
+                showToast('לא ניתן להעתיק אוטומטית', '⚠️');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Download summary as a .txt file
+        function downloadSummary() {
+            const text = generateReportText();
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `english-instructions-report-${new Date().toISOString().slice(0,10)}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('הדוח ירד למחשב!', '⬇️');
+        }
+
+        // Reset modal controls
+        function openResetModal() {
+            const modal = document.getElementById('resetModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('resetModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmReset() {
+            state.answers = {};
+            state.checks = {};
+            state.revealed = {};
+            revealAll = false;
+            saveState();
+            updateStats();
+            renderQuestions();
+            closeResetModal();
+            showToast('כל התשובות והסימונים נמחקו', '🗑️');
+        }
+
+        // Toast Helper
+        let toastTimer = null;
+        function showToast(message, icon = '✅') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            document.getElementById('toastIcon').textContent = icon;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2500);
+        }
+
+        // Initialize App
+        function init() {
+            loadState();
+            renderFilters();
+            renderQuestions();
+            updateStats();
+        }
+
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
